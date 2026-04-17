@@ -1,0 +1,1390 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardio Risk AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-a: #f5fbfb;
+      --bg-b: #e9f0ff;
+      --text: #112236;
+      --text-soft: #587089;
+      --line: #dbe5ef;
+      --card: #ffffff;
+      --accent: #0f8e85;
+      --accent-strong: #0d756d;
+      --warn: #f5a524;
+      --danger: #d94a4a;
+      --success: #22a768;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 12px 30px rgba(17, 34, 54, 0.11);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(15, 142, 133, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 5%, rgba(99, 130, 255, 0.16), transparent 40%),
+        linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      padding: 20px 14px 80px;
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 15px rgba(17, 34, 54, 0.07);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .brand-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #25c2b8);
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .user-chip {
+      background: #eef5fb;
+      border: 1px solid #d7e4ef;
+      color: #30485f;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--accent), #18afa5);
+      color: white;
+      box-shadow: 0 10px 18px rgba(15, 142, 133, 0.25);
+    }
+
+    .btn-light {
+      background: #edf3f9;
+      color: #2e4760;
+      border: 1px solid #d9e5f0;
+    }
+
+    .btn-warn {
+      background: linear-gradient(135deg, #f39b1c, #f7ba3f);
+      color: #432d08;
+      box-shadow: 0 8px 16px rgba(245, 165, 36, 0.28);
+    }
+
+    .hero {
+      margin-top: 14px;
+      background: linear-gradient(125deg, #10243a, #17597b, #0f8e85);
+      color: #e7f5ff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      line-height: 1.48;
+      color: rgba(231, 245, 255, 0.9);
+      max-width: 900px;
+    }
+
+    .notice {
+      margin-top: 14px;
+      display: none;
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid #d8e4ef;
+      background: #f5f9fd;
+      color: #25425c;
+    }
+
+    .notice.error {
+      border-color: rgba(217, 74, 74, 0.3);
+      background: rgba(217, 74, 74, 0.08);
+      color: #892f2f;
+    }
+
+    .notice.success {
+      border-color: rgba(34, 167, 104, 0.3);
+      background: rgba(34, 167, 104, 0.12);
+      color: #135f3a;
+    }
+
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e0e9f1;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 20px rgba(17, 34, 54, 0.06);
+      padding: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.24rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      color: #4a637a;
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: #32495f;
+      font-weight: 800;
+    }
+
+    input,
+    select {
+      border: 1px solid #d1deea;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fbfdff;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 142, 133, 0.15);
+      background: white;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .score-circle {
+      --score: 0;
+      --score-color: var(--success);
+      width: 132px;
+      height: 132px;
+      border-radius: 999px;
+      background:
+        radial-gradient(closest-side, white 73%, transparent 74%),
+        conic-gradient(var(--score-color) calc(var(--score) * 1%), #dbe8f1 0);
+      display: grid;
+      place-items: center;
+    }
+
+    .score-circle strong {
+      display: block;
+      text-align: center;
+      font-size: 1.75rem;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .score-circle span {
+      display: block;
+      font-size: 0.77rem;
+      color: #5d7488;
+      margin-top: 3px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .meta {
+      border: 1px solid #dde8f0;
+      background: #f8fbfe;
+      border-radius: 10px;
+      padding: 9px;
+    }
+
+    .meta small {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #607b8f;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .meta div {
+      font-weight: 800;
+      color: #122d42;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .cat-low {
+      color: var(--success);
+    }
+
+    .cat-medium {
+      color: var(--warn);
+    }
+
+    .cat-high {
+      color: var(--danger);
+    }
+
+    .ai-box {
+      margin-top: 12px;
+      border: 1px solid #cedcea;
+      border-radius: 11px;
+      background: #fbfdff;
+      min-height: 190px;
+      max-height: 430px;
+      overflow: auto;
+      padding: 15px;
+      font-size: 0.98rem;
+      line-height: 1.66;
+      color: #16374f;
+      white-space: normal;
+    }
+
+    .ai-sections {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ai-section {
+      border: 1px solid #c8d8e7;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ffffff, #f6fbff);
+      padding: 12px 13px;
+    }
+
+    .ai-section-safety {
+      border-color: rgba(217, 74, 74, 0.35);
+      background: linear-gradient(145deg, #fff8f8, #fffdfd);
+    }
+
+    .ai-title {
+      margin: 0 0 7px 0;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+      color: #1b4563;
+    }
+
+    .ai-paragraph {
+      margin: 0;
+      color: #153a54;
+      font-size: 0.99rem;
+      line-height: 1.65;
+    }
+
+    .ai-paragraph + .ai-paragraph {
+      margin-top: 6px;
+    }
+
+    .ai-list {
+      margin: 0;
+      padding-left: 22px;
+      color: #153a54;
+      display: grid;
+      gap: 6px;
+    }
+
+    .ai-list li {
+      font-size: 0.98rem;
+      line-height: 1.58;
+    }
+
+    .ai-empty {
+      color: #5f768a;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .ai-plain {
+      color: #244357;
+      white-space: pre-wrap;
+    }
+
+    .history-wrap {
+      margin-top: 16px;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 10px;
+    }
+
+    .history-item {
+      border: 1px solid #d9e6ef;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 12px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .history-score {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .history-date {
+      color: #4b667d;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .chip {
+      border: 1px solid #d4e2ec;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #3a556c;
+      background: #f4f9fc;
+      white-space: nowrap;
+    }
+
+    .history-preview {
+      color: #214359;
+      font-size: 0.97rem;
+      line-height: 1.56;
+      margin-top: 4px;
+    }
+
+    details {
+      margin-top: 8px;
+      border-top: 1px dashed #d6e3ed;
+      padding-top: 6px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: #315067;
+      margin-bottom: 6px;
+    }
+
+    .payload {
+      display: grid;
+      gap: 4px;
+    }
+
+    .payload-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      border-bottom: 1px solid #edf3f8;
+      padding-bottom: 3px;
+      color: #446279;
+    }
+
+    .payload-row strong {
+      color: #153146;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .empty {
+      border: 1px dashed #ccdae6;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      color: #60788b;
+      background: #f8fbfe;
+      font-weight: 700;
+    }
+
+    .foot {
+      margin-top: 14px;
+      text-align: center;
+      color: #60788b;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f39b1c, #ef7d2a);
+      color: #2f1c07;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      font-weight: 900;
+      box-shadow: 0 12px 25px rgba(17, 34, 54, 0.24);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 16, 29, 0.45);
+      z-index: 40;
+      padding: 14px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(420px, 100%);
+      background: white;
+      border: 1px solid #d9e5ef;
+      border-radius: 14px;
+      box-shadow: 0 20px 35px rgba(17, 34, 54, 0.21);
+      padding: 16px;
+    }
+
+    .modal-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-card p {
+      color: #5e768b;
+      line-height: 1.4;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .auth-tabs {
+      display: inline-flex;
+      gap: 5px;
+      background: #eef4f9;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 10px;
+    }
+
+    .auth-tab {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      color: #3a5469;
+      background: transparent;
+    }
+
+    .auth-tab.active {
+      background: white;
+      color: #102437;
+      box-shadow: 0 2px 8px rgba(17, 34, 54, 0.1);
+    }
+
+    .auth-form {
+      display: none;
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .auth-form.active {
+      display: flex;
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .top-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result-top {
+        grid-template-columns: 1fr;
+      }
+
+      .score-circle {
+        margin: 0 auto;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot">CR</span>
+        <span>Cardio Risk AI</span>
+      </div>
+      <div class="top-actions">
+        <span id="userChip" class="user-chip">Guest</span>
+        <button id="authButton" class="btn btn-main" type="button">Login</button>
+        <button id="logoutButton" class="btn btn-light" type="button" style="display:none;">Logout</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Private Patient Risk Prediction with AI Suggestions</h1>
+      <p>
+        Enter health details, get score and category, receive AI recommendations, and view only your own saved prediction history.
+      </p>
+    </section>
+
+    <div id="notice" class="notice"></div>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Risk Form</h2>
+        <p class="card-sub">Fill the details and click Predict and Save.</p>
+
+        <form id="riskForm">
+          <div class="form-grid">
+            <div class="group"><label for="age">Age</label><input id="age" type="number" min="18" max="100" required /></div>
+            <div class="group"><label for="bmi">BMI</label><input id="bmi" type="number" min="10" max="80" step="0.1" required /></div>
+            <div class="group"><label for="systolic_bp">Systolic BP</label><input id="systolic_bp" type="number" min="80" max="250" required /></div>
+            <div class="group"><label for="diastolic_bp">Diastolic BP</label><input id="diastolic_bp" type="number" min="40" max="160" required /></div>
+            <div class="group"><label for="cholesterol_mg_dl">Cholesterol (mg/dL)</label><input id="cholesterol_mg_dl" type="number" min="80" max="500" required /></div>
+            <div class="group"><label for="resting_heart_rate">Resting Heart Rate</label><input id="resting_heart_rate" type="number" min="30" max="220" required /></div>
+            <div class="group">
+              <label for="smoking_status">Smoking Status</label>
+              <select id="smoking_status" required>
+                <option value="">Select</option>
+                <option value="Never">Never</option>
+                <option value="Former">Former</option>
+                <option value="Current">Current</option>
+              </select>
+            </div>
+            <div class="group"><label for="daily_steps">Daily Steps</label><input id="daily_steps" type="number" min="0" max="50000" required /></div>
+            <div class="group"><label for="stress_level">Stress (1-10)</label><input id="stress_level" type="number" min="1" max="10" required /></div>
+            <div class="group"><label for="physical_activity_hours_per_week">Activity Hours/Week</label><input id="physical_activity_hours_per_week" type="number" min="0" max="80" step="0.1" required /></div>
+            <div class="group"><label for="sleep_hours">Sleep Hours</label><input id="sleep_hours" type="number" min="0" max="18" step="0.1" required /></div>
+            <div class="group">
+              <label for="family_history_heart_disease">Family History</label>
+              <select id="family_history_heart_disease" required>
+                <option value="">Select</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="group"><label for="diet_quality_score">Diet Score (1-10)</label><input id="diet_quality_score" type="number" min="1" max="10" required /></div>
+            <div class="group"><label for="alcohol_units_per_week">Alcohol Units/Week</label><input id="alcohol_units_per_week" type="number" min="0" max="80" step="0.1" required /></div>
+          </div>
+
+          <div class="actions">
+            <button id="predictButton" class="btn btn-main" type="submit">Predict and Save</button>
+            <button id="refreshHistoryButton" class="btn btn-light" type="button">Refresh My History</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Latest Result</h2>
+        <p class="card-sub">Generated for your logged-in account.</p>
+
+        <div class="result-top">
+          <div id="scoreCircle" class="score-circle" style="--score:0;--score-color:#22a768;">
+            <div>
+              <strong id="scoreValue">0.0</strong>
+              <span>Score / 100</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div class="meta"><small>Category</small><div id="categoryValue">Not available</div></div>
+            <div class="meta"><small>Prediction ID</small><div id="predictionId">-</div></div>
+            <div class="meta"><small>Generated At</small><div id="generatedAt">-</div></div>
+            <div class="meta"><small>Suggestion Source</small><div id="aiSource">-</div></div>
+          </div>
+        </div>
+
+        <div id="aiSuggestion" class="ai-box">Login and run prediction to see AI suggestion.</div>
+      </article>
+    </section>
+
+    <section class="card history-wrap">
+      <div class="history-head">
+        <div>
+          <h2>My Prediction History</h2>
+          <p class="card-sub">Only your account records are shown here.</p>
+        </div>
+        <button id="reloadHistoryTop" class="btn btn-light" type="button">Reload History</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="empty">No predictions yet.</div>
+      </div>
+    </section>
+
+    <p class="foot">Educational support only. This app does not provide a medical diagnosis.</p>
+  </div>
+
+  <button id="groqButton" class="fab" type="button" title="Groq API settings">API</button>
+
+  <div id="authModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Login or Register</h3>
+      <p>Use the top-right login button to securely save and view your personal history.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" type="button" data-tab="login">Login</button>
+        <button class="auth-tab" type="button" data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active">
+        <div class="group"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required /></div>
+        <div class="group"><label for="loginPassword">Password</label><input id="loginPassword" type="password" minlength="8" required /></div>
+        <div class="actions">
+          <button id="loginSubmit" class="btn btn-main" type="submit">Login</button>
+          <button class="btn btn-light authClose" type="button">Close</button>
+        </div>
+      </form>
+
+      <form id="registerForm" class="auth-form">
+        <div class="group"><label for="registerName">Full Name</label><input id="registerName" type="text" minlength="2" required /></div>
+        <div class="group"><label for="registerEmail">Email</label><input id="registerEmail" type="email" required /></div>
+        <div class="group"><label for="registerPassword">Password</label><input id="registerPassword" type="password" minlength="8" required /></div>
+        <div class="actions">
+          <button id="registerSubmit" class="btn btn-warn" type="submit">Create Account</button>
+          <button class="btn btn-light authClose" type="button">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="groqModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Groq API Key</h3>
+      <p>Optional: save your key in this browser for stronger AI suggestions.</p>
+      <div class="group">
+        <label for="groqInput">Groq Key</label>
+        <input id="groqInput" type="password" placeholder="gsk_..." autocomplete="off" />
+      </div>
+      <div class="actions">
+        <button id="saveGroq" class="btn btn-main" type="button">Save</button>
+        <button id="clearGroq" class="btn btn-warn" type="button">Clear</button>
+        <button id="closeGroq" class="btn btn-light" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_TOKEN = "cardio_token";
+    const STORAGE_USER = "cardio_user";
+    const STORAGE_GROQ = "cardio_groq_key";
+
+    const FALLBACK_API_BASE = "http://127.0.0.1:8001";
+    let apiBase = window.location.origin;
+
+    let authToken = localStorage.getItem(STORAGE_TOKEN) || "";
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_USER) || "null");
+    let groqApiKey = localStorage.getItem(STORAGE_GROQ) || "";
+
+    const labels = {
+      age: "Age",
+      bmi: "BMI",
+      systolic_bp: "Systolic BP",
+      diastolic_bp: "Diastolic BP",
+      cholesterol_mg_dl: "Cholesterol",
+      resting_heart_rate: "Resting Heart Rate",
+      smoking_status: "Smoking",
+      daily_steps: "Daily Steps",
+      stress_level: "Stress",
+      physical_activity_hours_per_week: "Activity Hours",
+      sleep_hours: "Sleep",
+      family_history_heart_disease: "Family History",
+      diet_quality_score: "Diet Score",
+      alcohol_units_per_week: "Alcohol Units",
+    };
+
+    function showNotice(message, type = "") {
+      const box = document.getElementById("notice");
+      if (!message) {
+        box.style.display = "none";
+        box.className = "notice";
+        box.textContent = "";
+        return;
+      }
+      box.style.display = "block";
+      box.className = "notice";
+      if (type) {
+        box.classList.add(type);
+      }
+      box.textContent = message;
+    }
+
+    function escapeHtml(value) {
+      const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(value).replace(/[&<>"']/g, (m) => map[m]);
+    }
+
+    function normalizeError(data, status) {
+      if (!data) {
+        return `Request failed with status ${status}`;
+      }
+      if (typeof data.detail === "string") {
+        return data.detail;
+      }
+      if (Array.isArray(data.detail)) {
+        return data.detail.map((item) => item.msg || JSON.stringify(item)).join("; ");
+      }
+      if (data.detail && typeof data.detail === "object") {
+        return data.detail.msg || JSON.stringify(data.detail);
+      }
+      return `Request failed with status ${status}`;
+    }
+
+    async function probeBase(base) {
+      try {
+        const res = await fetch(`${base}/openapi.json`, { method: "GET" });
+        if (!res.ok) {
+          return false;
+        }
+        const spec = await res.json();
+        const hasAuth = Boolean(spec && spec.paths && spec.paths["/auth/login"]);
+        const hasPredict = Boolean(spec && spec.paths && spec.paths["/predict/complete"]);
+        const hasHistory = Boolean(spec && spec.paths && spec.paths["/history/me"]);
+        return hasAuth && hasPredict && hasHistory;
+      } catch {
+        return false;
+      }
+    }
+
+    async function pickApiBase() {
+      const candidates = [...new Set([window.location.origin, FALLBACK_API_BASE])];
+      for (const candidate of candidates) {
+        const ok = await probeBase(candidate);
+        if (ok) {
+          apiBase = candidate;
+          return;
+        }
+      }
+    }
+
+    async function apiRequest(path, options = {}) {
+      const { method = "GET", body, useAuth = true, withGroq = false } = options;
+
+      const headers = { Accept: "application/json" };
+      if (body !== undefined) headers["Content-Type"] = "application/json";
+      if (useAuth && authToken) headers.Authorization = `Bearer ${authToken}`;
+      if (withGroq && groqApiKey) headers["X-Groq-Api-Key"] = groqApiKey;
+
+      const response = await fetch(`${apiBase}${path}`, {
+        method,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+      });
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (!response.ok) {
+        throw new Error(normalizeError(data, response.status));
+      }
+
+      return data;
+    }
+
+    function setSession(token, user) {
+      authToken = token;
+      currentUser = user;
+      localStorage.setItem(STORAGE_TOKEN, token);
+      localStorage.setItem(STORAGE_USER, JSON.stringify(user));
+      updateTopAuth();
+    }
+
+    function clearSession() {
+      authToken = "";
+      currentUser = null;
+      localStorage.removeItem(STORAGE_TOKEN);
+      localStorage.removeItem(STORAGE_USER);
+      updateTopAuth();
+      renderHistory([]);
+    }
+
+    function updateTopAuth() {
+      const chip = document.getElementById("userChip");
+      const authButton = document.getElementById("authButton");
+      const logoutButton = document.getElementById("logoutButton");
+
+      if (currentUser && authToken) {
+        chip.textContent = `${currentUser.full_name}`;
+        authButton.textContent = "Account";
+        logoutButton.style.display = "inline-block";
+      } else {
+        chip.textContent = "Guest";
+        authButton.textContent = "Login";
+        logoutButton.style.display = "none";
+      }
+    }
+
+    function riskStyle(score) {
+      if (score < 34) return { color: "#22a768", className: "cat-low" };
+      if (score < 67) return { color: "#f5a524", className: "cat-medium" };
+      return { color: "#d94a4a", className: "cat-high" };
+    }
+
+    function formatDate(value) {
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return "-";
+      return d.toLocaleString();
+    }
+
+    function normalizeAiHeading(line) {
+      const normalized = line
+        .replace(/[*#`_]/g, "")
+        .trim()
+        .replace(/:$/, "")
+        .toLowerCase();
+
+      if (normalized === "summary") return "Summary";
+      if (normalized === "why this score") return "Why This Score";
+      if (normalized === "top priorities") return "Top Priorities";
+      if (normalized === "next 7 days plan") return "Next 7 Days Plan";
+      if (normalized === "tracking targets") return "Tracking Targets";
+      if (normalized === "safety note") return "Safety Note";
+      return "";
+    }
+
+    function parseAiSuggestion(text) {
+      if (!text || !text.trim()) return [];
+
+      const sections = [];
+      let current = null;
+      const lines = text.replace(/\r/g, "").split("\n");
+
+      function ensureCurrent() {
+        if (!current) {
+          current = { title: "Suggestion", items: [], paragraphs: [] };
+          sections.push(current);
+        }
+      }
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        const heading = normalizeAiHeading(line);
+        if (heading) {
+          current = { title: heading, items: [], paragraphs: [] };
+          sections.push(current);
+          continue;
+        }
+
+        const numbered = line.match(/^\d+\.\s+(.*)$/);
+        const bulleted = line.match(/^[-*]\s+(.*)$/);
+
+        ensureCurrent();
+        if (numbered) {
+          current.items.push({ text: numbered[1].trim(), numbered: true });
+        } else if (bulleted) {
+          current.items.push({ text: bulleted[1].trim(), numbered: false });
+        } else {
+          current.paragraphs.push(line);
+        }
+      }
+
+      return sections;
+    }
+
+    function buildHistoryPreview(text) {
+      const cleaned = String(text || "").replace(/\r/g, "");
+      const lines = cleaned
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .filter((line) => !normalizeAiHeading(line));
+
+      const normalized = lines
+        .map((line) => line.replace(/^[-*]\s+/, "").replace(/^\d+\.\s+/, "").trim())
+        .filter(Boolean);
+
+      const preview = normalized.slice(0, 3).join(" • ");
+      return preview.slice(0, 230);
+    }
+
+    function renderAiSuggestion(text) {
+      const container = document.getElementById("aiSuggestion");
+      const suggestion = (text || "").trim();
+
+      if (!suggestion) {
+        container.innerHTML = "<div class='ai-empty'>No suggestion available.</div>";
+        return;
+      }
+
+      const sections = parseAiSuggestion(suggestion);
+      if (!sections.length) {
+        container.innerHTML = `<div class="ai-plain">${escapeHtml(suggestion).replace(/\n/g, "<br />")}</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="ai-sections">
+          ${sections
+            .map((section) => {
+              const allNumbered = section.items.length > 0 && section.items.every((item) => item.numbered);
+              const listTag = allNumbered ? "ol" : "ul";
+              const sectionClass = section.title === "Safety Note" ? "ai-section ai-section-safety" : "ai-section";
+
+              const paragraphs = section.paragraphs
+                .map((line) => `<p class="ai-paragraph">${escapeHtml(line)}</p>`)
+                .join("");
+
+              const list = section.items.length
+                ? `<${listTag} class="ai-list">${section.items.map((item) => `<li>${escapeHtml(item.text)}</li>`).join("")}</${listTag}>`
+                : "";
+
+              return `
+                <section class="${sectionClass}">
+                  <h3 class="ai-title">${escapeHtml(section.title)}</h3>
+                  ${paragraphs || ""}
+                  ${list || ""}
+                </section>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    function updateLatest(result) {
+      const rawScore = Number(result.risk_score) || 0;
+      const score = Math.max(0, Math.min(100, rawScore));
+      const style = riskStyle(score);
+
+      const circle = document.getElementById("scoreCircle");
+      const scoreValue = document.getElementById("scoreValue");
+      const category = document.getElementById("categoryValue");
+
+      circle.style.setProperty("--score", score.toFixed(1));
+      circle.style.setProperty("--score-color", style.color);
+      scoreValue.textContent = score.toFixed(1);
+
+      category.className = style.className;
+      category.textContent = result.risk_category || "-";
+
+      document.getElementById("predictionId").textContent = result.prediction_id ?? "-";
+      document.getElementById("generatedAt").textContent = formatDate(result.created_at);
+      const sourceMap = {
+        groq: "Groq AI",
+        rule_no_key: "Local Rule-Based (No Groq Key)",
+        rule_unavailable: "Local Rule-Based (Groq Unavailable)",
+        fallback: "Local Rule-Based (Legacy)",
+      };
+      document.getElementById("aiSource").textContent = sourceMap[result.ai_source] || "Local Rule-Based";
+      renderAiSuggestion(result.ai_suggestion);
+    }
+
+    function payloadHtml(payload) {
+      if (!payload || typeof payload !== "object") return "";
+      return Object.entries(payload)
+        .map(([key, value]) => {
+          const name = labels[key] || key.replace(/_/g, " ");
+          return `<div class="payload-row"><span>${escapeHtml(name)}</span><strong>${escapeHtml(String(value))}</strong></div>`;
+        })
+        .join("");
+    }
+
+    function renderHistory(items) {
+      const container = document.getElementById("historyList");
+      if (!Array.isArray(items) || items.length === 0) {
+        container.innerHTML = "<div class='empty'>No predictions yet.</div>";
+        return;
+      }
+
+      container.innerHTML = items
+        .map((item) => {
+          const score = Number(item.risk_score) || 0;
+          const style = riskStyle(score);
+          const preview = buildHistoryPreview(item.ai_suggestion || "");
+          return `
+            <article class="history-item">
+              <div class="history-top">
+                <div>
+                  <div class="history-score" style="color:${style.color};">${score.toFixed(1)}</div>
+                  <div class="history-date">${escapeHtml(formatDate(item.created_at))}</div>
+                </div>
+                <span class="chip">${escapeHtml(item.risk_category || "-")}</span>
+              </div>
+              <div class="history-preview">${escapeHtml(preview)}${preview.length >= 230 ? "..." : ""}</div>
+              <details>
+                <summary>View form data</summary>
+                <div class="payload">${payloadHtml(item.input_payload)}</div>
+              </details>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadHistory() {
+      if (!authToken || !currentUser) {
+        renderHistory([]);
+        return;
+      }
+      const data = await apiRequest("/history/me?limit=30");
+      renderHistory(data);
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function setAuthTab(tab) {
+      document.querySelectorAll(".auth-tab").forEach((button) => {
+        button.classList.toggle("active", button.dataset.tab === tab);
+      });
+      document.getElementById("loginForm").classList.toggle("active", tab === "login");
+      document.getElementById("registerForm").classList.toggle("active", tab === "register");
+    }
+
+    async function restoreSession() {
+      if (!authToken) {
+        updateTopAuth();
+        return;
+      }
+      try {
+        const me = await apiRequest("/auth/me");
+        currentUser = me;
+        localStorage.setItem(STORAGE_USER, JSON.stringify(me));
+        updateTopAuth();
+        await loadHistory();
+      } catch {
+        clearSession();
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById("authButton").addEventListener("click", () => {
+        openModal("authModal");
+      });
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        clearSession();
+        showNotice("Logged out successfully.", "success");
+      });
+
+      document.querySelectorAll(".authClose").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal("authModal"));
+      });
+
+      document.querySelectorAll(".auth-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setAuthTab(btn.dataset.tab));
+      });
+
+      document.getElementById("authModal").addEventListener("click", (event) => {
+        if (event.target.id === "authModal") closeModal("authModal");
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const submit = document.getElementById("loginSubmit");
+        submit.disabled = true;
+        submit.textContent = "Logging in...";
+        try {
+          const payload = {
+            email: document.getElementById("loginEmail").value.trim(),
+            password: document.getElementById("loginPassword").value,
+          };
+          const response = await apiRequest("/auth/login", { method: "POST", body: payload, useAuth: false });
+          setSession(response.access_token, response.user);
+          closeModal("authModal");
+          showNotice("Login successful.", "success");
+          await loadHistory();
+        } catch (error) {
+          showNotice(error.message, "error");
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Login";
+        }
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const submit = document.getElementById("registerSubmit");
+        submit.disabled = true;
+        submit.textContent = "Creating...";
+        try {
+          const payload = {
+            full_name: document.getElementById("registerName").value.trim(),
+            email: document.getElementById("registerEmail").value.trim(),
+            password: document.getElementById("registerPassword").value,
+          };
+          const response = await apiRequest("/auth/register", { method: "POST", body: payload, useAuth: false });
+          setSession(response.access_token, response.user);
+          closeModal("authModal");
+          showNotice("Account created and logged in.", "success");
+          await loadHistory();
+        } catch (error) {
+          showNotice(error.message, "error");
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Create Account";
+        }
+      });
+
+      document.getElementById("riskForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!authToken || !currentUser) {
+          showNotice("Please login first using the top-right login button.", "error");
+          openModal("authModal");
+          return;
+        }
+
+        const submit = document.getElementById("predictButton");
+        submit.disabled = true;
+        submit.textContent = "Predicting...";
+
+        const payload = {
+          age: Number(document.getElementById("age").value),
+          bmi: Number(document.getElementById("bmi").value),
+          systolic_bp: Number(document.getElementById("systolic_bp").value),
+          diastolic_bp: Number(document.getElementById("diastolic_bp").value),
+          cholesterol_mg_dl: Number(document.getElementById("cholesterol_mg_dl").value),
+          resting_heart_rate: Number(document.getElementById("resting_heart_rate").value),
+          smoking_status: document.getElementById("smoking_status").value,
+          daily_steps: Number(document.getElementById("daily_steps").value),
+          stress_level: Number(document.getElementById("stress_level").value),
+          physical_activity_hours_per_week: Number(document.getElementById("physical_activity_hours_per_week").value),
+          sleep_hours: Number(document.getElementById("sleep_hours").value),
+          family_history_heart_disease: document.getElementById("family_history_heart_disease").value,
+          diet_quality_score: Number(document.getElementById("diet_quality_score").value),
+          alcohol_units_per_week: Number(document.getElementById("alcohol_units_per_week").value),
+        };
+
+        try {
+          const result = await apiRequest("/predict/complete", {
+            method: "POST",
+            body: payload,
+            withGroq: true,
+          });
+          updateLatest(result);
+          await loadHistory();
+          showNotice("Prediction saved to your private history.", "success");
+        } catch (error) {
+          showNotice(error.message, "error");
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Predict and Save";
+        }
+      });
+
+      document.getElementById("refreshHistoryButton").addEventListener("click", async () => {
+        try {
+          await loadHistory();
+          showNotice("History refreshed.", "success");
+        } catch (error) {
+          showNotice(error.message, "error");
+        }
+      });
+
+      document.getElementById("reloadHistoryTop").addEventListener("click", async () => {
+        try {
+          await loadHistory();
+          showNotice("History refreshed.", "success");
+        } catch (error) {
+          showNotice(error.message, "error");
+        }
+      });
+
+      document.getElementById("groqButton").addEventListener("click", () => {
+        document.getElementById("groqInput").value = groqApiKey;
+        openModal("groqModal");
+      });
+
+      document.getElementById("closeGroq").addEventListener("click", () => closeModal("groqModal"));
+
+      document.getElementById("groqModal").addEventListener("click", (event) => {
+        if (event.target.id === "groqModal") closeModal("groqModal");
+      });
+
+      document.getElementById("saveGroq").addEventListener("click", () => {
+        const value = document.getElementById("groqInput").value.trim();
+        if (!value) {
+          showNotice("Please enter a valid Groq key.", "error");
+          return;
+        }
+        groqApiKey = value;
+        localStorage.setItem(STORAGE_GROQ, value);
+        closeModal("groqModal");
+        showNotice("Groq key saved in your browser.", "success");
+      });
+
+      document.getElementById("clearGroq").addEventListener("click", () => {
+        groqApiKey = "";
+        localStorage.removeItem(STORAGE_GROQ);
+        document.getElementById("groqInput").value = "";
+        showNotice("Groq key cleared.", "success");
+      });
+    }
+
+    (async function init() {
+      showNotice("", "");
+      updateTopAuth();
+      bindEvents();
+      await pickApiBase();
+      await restoreSession();
+      if (apiBase !== window.location.origin) {
+        showNotice(`Connected backend on ${apiBase}.`, "success");
+      }
+    })();
+  </script>
+</body>
+</html>
